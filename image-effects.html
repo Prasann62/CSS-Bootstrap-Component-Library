@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Image Hover Effects with Copy</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        padding: 40px 20px;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 50px;
+        font-size: 3em;
+        text-shadow: 2px 2px 4px rgba(0,0,0,.3);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.3em;
+    }
+
+    /* Image Box */
+    .image-box {
+        width: 100%;
+        height: 200px;
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+    }
+
+    /* Fake Image */
+    .image-box .img {
+        width: 100%;
+        height: 100%;
+        /* Use a placeholder image */
+        background-image: url('https://picsum.photos/400/200?random=1');
+        background-size: cover;
+        background-position: center;
+        transition: .5s;
+    }
+    
+    /* CODE BLOCK STYLES */
+    .code-section {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .code-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+    
+    .code-header h3 {
+        font-size: 1em;
+        color: #333;
+    }
+    
+    .copy-btn {
+        padding: 5px 10px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.8em;
+        transition: background 0.2s;
+    }
+    
+    .copy-btn:hover {
+        background: #764ba2;
+    }
+
+    .code-block {
+        display: block;
+        background: #f4f4f4;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 0.8em;
+        overflow-x: auto;
+        color: #333;
+        white-space: pre; 
+        position: relative;
+        margin: 0;
+    }
+
+    /* -------------------------------------------------
+        1. Zoom
+    --------------------------------------------------*/
+    .zoom:hover .img {
+        transform: scale(1.3);
+    }
+
+    /* -------------------------------------------------
+        2. Rotate
+    --------------------------------------------------*/
+    .rotate:hover .img {
+        transform: rotate(12deg) scale(1.1);
+    }
+
+    /* -------------------------------------------------
+        3. Blur
+    --------------------------------------------------*/
+    .blur:hover .img {
+        filter: blur(4px);
+    }
+
+    /* -------------------------------------------------
+        4. Brightness
+    --------------------------------------------------*/
+    .bright:hover .img {
+        filter: brightness(1.7);
+    }
+
+    /* -------------------------------------------------
+        5. Grayscale
+    --------------------------------------------------*/
+    .gray:hover .img {
+        filter: grayscale(1);
+    }
+
+    /* -------------------------------------------------
+        6. Slide Up
+    --------------------------------------------------*/
+    .slide-up .img {
+        transform: translateY(0);
+        /* Ensure image has extra content below to slide up */
+        background-size: 100% 120%; 
+        background-position: center bottom;
+    }
+    .slide-up:hover .img {
+        transform: translateY(-40px);
+    }
+
+    /* -------------------------------------------------
+        7. Slide Right
+    --------------------------------------------------*/
+    .slide-right .img {
+        transform: translateX(0);
+        background-size: 120% 100%;
+        background-position: left center;
+    }
+    .slide-right:hover .img {
+        transform: translateX(40px);
+    }
+
+    /* -------------------------------------------------
+        8. Scale + Shadow
+    --------------------------------------------------*/
+    .shadow:hover .img {
+        transform: scale(1.1);
+        box-shadow: 0 25px 40px rgba(0,0,0,.3);
+    }
+
+    /* -------------------------------------------------
+        9. Tilt
+    --------------------------------------------------*/
+    .tilt .img {
+        transform-style: preserve-3d;
+        perspective: 300px;
+    }
+    .tilt:hover .img {
+        transform: perspective(300px) rotateY(15deg);
+    }
+
+    /* -------------------------------------------------
+        10. Overlay Shine
+    --------------------------------------------------*/
+    .shine {
+        position: relative;
+    }
+    .shine::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);
+        transform: skewX(-20deg);
+        transition: .5s;
+        z-index: 1; /* Ensure shine is above the image */
+    }
+    .shine:hover::before {
+        left: 130%;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🖼 CSS Image Hover Effects</h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>1. Zoom</h2>
+            <div class="image-box zoom">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=1');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-1')">Copy</button></div>
+                <pre class="code-block" id="html-1">&lt;div class="image-box zoom"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-1')">Copy</button></div>
+                <pre class="code-block" id="css-1">.image-box { overflow: hidden; }
+.image-box .img { transition: .5s; }
+.zoom:hover .img {
+    transform: scale(1.3);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Rotate</h2>
+            <div class="image-box rotate">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=2');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-2')">Copy</button></div>
+                <pre class="code-block" id="html-2">&lt;div class="image-box rotate"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-2')">Copy</button></div>
+                <pre class="code-block" id="css-2">.rotate:hover .img {
+    transform: rotate(12deg) scale(1.1);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Blur</h2>
+            <div class="image-box blur">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=3');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-3')">Copy</button></div>
+                <pre class="code-block" id="html-3">&lt;div class="image-box blur"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-3')">Copy</button></div>
+                <pre class="code-block" id="css-3">.blur:hover .img {
+    filter: blur(4px);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Brightness</h2>
+            <div class="image-box bright">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=4');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-4')">Copy</button></div>
+                <pre class="code-block" id="html-4">&lt;div class="image-box bright"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-4')">Copy</button></div>
+                <pre class="code-block" id="css-4">.bright:hover .img {
+    filter: brightness(1.7);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Grayscale</h2>
+            <div class="image-box gray">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=5');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-5')">Copy</button></div>
+                <pre class="code-block" id="html-5">&lt;div class="image-box gray"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-5')">Copy</button></div>
+                <pre class="code-block" id="css-5">.gray:hover .img {
+    filter: grayscale(1);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Slide Up</h2>
+            <div class="image-box slide-up">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=6');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-6')">Copy</button></div>
+                <pre class="code-block" id="html-6">&lt;div class="image-box slide-up"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-6')">Copy</button></div>
+                <pre class="code-block" id="css-6">.slide-up .img {
+    transform: translateY(0);
+    /* For visual effect */
+    background-size: 100% 120%; 
+    background-position: center bottom; 
+}
+.slide-up:hover .img {
+    transform: translateY(-40px);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>7. Slide Right</h2>
+            <div class="image-box slide-right">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=7');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-7')">Copy</button></div>
+                <pre class="code-block" id="html-7">&lt;div class="image-box slide-right"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-7')">Copy</button></div>
+                <pre class="code-block" id="css-7">.slide-right .img {
+    transform: translateX(0);
+    /* For visual effect */
+    background-size: 120% 100%;
+    background-position: left center;
+}
+.slide-right:hover .img {
+    transform: translateX(40px);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>8. Shadow Scale</h2>
+            <div class="image-box shadow">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=8');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-8')">Copy</button></div>
+                <pre class="code-block" id="html-8">&lt;div class="image-box shadow"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-8')">Copy</button></div>
+                <pre class="code-block" id="css-8">.shadow:hover .img {
+    transform: scale(1.1);
+    box-shadow: 0 25px 40px rgba(0,0,0,.3);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>9. Tilt Effect</h2>
+            <div class="image-box tilt">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=9');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-9')">Copy</button></div>
+                <pre class="code-block" id="html-9">&lt;div class="image-box tilt"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-9')">Copy</button></div>
+                <pre class="code-block" id="css-9">.tilt:hover .img {
+    transform: perspective(300px) rotateY(15deg);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>10. Shine Overlay</h2>
+            <div class="image-box shine">
+                <div class="img" style="background-image: url('https://picsum.photos/400/200?random=10');"></div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-10')">Copy</button></div>
+                <pre class="code-block" id="html-10">&lt;div class="image-box shine"&gt;
+    &lt;div class="img"&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-10')">Copy</button></div>
+                <pre class="code-block" id="css-10">.shine { position: relative; }
+.shine::before {
+    content: ""; position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);
+    transform: skewX(-20deg); transition: .5s; z-index: 1;
+}
+.shine:hover::before {
+    left: 130%;
+}</pre>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function copyCode(buttonElement, codeId) {
+        const codeBlock = document.getElementById(codeId);
+        
+        // Use the codeBlock's text content for copying
+        const codeToCopy = codeBlock.textContent;
+
+        // Try to use the modern Clipboard API
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                buttonElement.textContent = 'Copied!';
+                setTimeout(() => {
+                    buttonElement.textContent = 'Copy';
+                }, 1500);
+            }).catch(err => {
+                fallbackCopy(codeToCopy, buttonElement);
+            });
+        } else {
+            // Fallback for older browsers
+            fallbackCopy(codeToCopy, buttonElement);
+        }
+    }
+
+    function fallbackCopy(text, buttonElement) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed'; 
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            buttonElement.textContent = 'Copied!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+            buttonElement.textContent = 'Error!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>

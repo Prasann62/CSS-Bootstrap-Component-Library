@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Background Effects with Copy</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        padding: 40px 20px;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 50px;
+        font-size: 3em;
+        text-shadow: 2px 2px 4px rgba(0,0,0,.3);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card h2 {
+        color: #667eea;
+        margin-bottom: 5px;
+        font-size: 1.5em;
+        text-align: center;
+    }
+
+    .bg-demo {
+        height: 160px;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid #eee; /* Added border for better separation */
+    }
+
+    /* CODE BLOCK STYLES */
+    .code-section {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 15px;
+    }
+    
+    .code-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+    
+    .code-header h3 {
+        font-size: 1em;
+        color: #333;
+    }
+    
+    .copy-btn {
+        padding: 5px 10px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.8em;
+        transition: background 0.2s;
+    }
+    
+    .copy-btn:hover {
+        background: #764ba2;
+    }
+
+    .code-block {
+        display: block;
+        background: #f4f4f4;
+        padding: 15px;
+        border-radius: 5px;
+        font-size: 0.85em;
+        overflow-x: auto;
+        color: #333;
+        white-space: pre;
+    }
+
+    /* ----------------------------------------------------------
+        1. Moving Gradient
+    -----------------------------------------------------------*/
+    .bg-gradient {
+        background: linear-gradient(120deg,#667eea,#764ba2,#f093fb);
+        background-size: 300% 300%;
+        animation: gradMove 8s infinite;
+    }
+    @keyframes gradMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+
+    /* ----------------------------------------------------------
+        2. Floating Circles
+    -----------------------------------------------------------*/
+    .bg-floating {
+        position: relative;
+        background: #764ba2;
+        overflow: hidden;
+    }
+    .bg-floating::before {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        background: rgba(255,255,255,.15);
+        border-radius: 50%;
+        top: -80px;
+        left: -80px;
+        animation: circleMove 6s infinite linear;
+    }
+    @keyframes circleMove {
+        0% { transform: translate(0,0); }
+        100% { transform: translate(260px,260px); }
+    }
+
+
+    /* ----------------------------------------------------------
+        3. Sliding Stripes
+    -----------------------------------------------------------*/
+    .bg-stripes {
+        background: repeating-linear-gradient(
+            45deg,
+            #667eea 0,
+            #667eea 10px,
+            #764ba2 10px,
+            #764ba2 20px
+        );
+        background-size: 200% 200%;
+        animation: stripesMove 4s infinite linear;
+    }
+    @keyframes stripesMove {
+        to { background-position: 100% 100%; }
+    }
+
+
+    /* ----------------------------------------------------------
+        4. Gradient Glow
+    -----------------------------------------------------------*/
+    .bg-glow {
+        background: radial-gradient(circle,#ffffff70,#667eea,#764ba2);
+        background-size: 200% 200%;
+        animation: glow 6s infinite;
+    }
+    @keyframes glow {
+        0% { background-position: 30% 30%; }
+        50% { background-position: 70% 70%; }
+        100% { background-position: 30% 30%; }
+    }
+
+
+    /* ----------------------------------------------------------
+        5. Moving Waves (CSS-only)
+    -----------------------------------------------------------*/
+    .bg-waves {
+        background: 
+            linear-gradient(135deg, #667eea 25%, transparent 25%) -50px 0,
+            linear-gradient(225deg, #667eea 25%, transparent 25%) -50px 0,
+            linear-gradient(315deg, #667eea 25%, transparent 25%),
+            linear-gradient(45deg, #667eea 25%, transparent 25%);
+        background-size: 100px 100px;
+        background-color: #764ba2;
+        animation: waveMove 4s linear infinite;
+    }
+    @keyframes waveMove {
+        0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+        100% { background-position: 100px 100px, 100px 100px, -100px -100px, -100px -100px; }
+    }
+
+
+    /* ----------------------------------------------------------
+        6. Noise Animation (Fully Working)
+    -----------------------------------------------------------*/
+    .bg-noise{
+        background-image:
+            radial-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+            radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 6px 6px, 12px 12px;
+        background-position: 0px 0px, 3px 3px;
+        animation: noiseShift 0.6s steps(4, end) infinite;
+        background-color: #764ba2; /* Base color for noise */
+    }
+    @keyframes noiseShift {
+        0%   { background-position: 0 0, 3px 3px; }
+        50%  { background-position: 15px 10px, -10px -8px; }
+        100% { background-position: 0 0, 3px 3px; }
+    }
+
+
+    /* ----------------------------------------------------------
+        7. Border Glow
+    -----------------------------------------------------------*/
+    .bg-border-glow {
+        position: relative;
+        background: #667eea;
+    }
+    /* Note: The card is providing the white background and shadow, the effect is on the ::after of the demo div */
+    .bg-border-glow::after {
+        content: "";
+        position: absolute;
+        top: -4px; left: -4px; right: -4px; bottom: -4px;
+        background: linear-gradient(45deg,#667eea,#764ba2,#f093fb);
+        border-radius: 20px;
+        z-index: -1;
+        background-size: 200% 200%;
+        animation: gradMove 6s infinite;
+    }
+
+
+    /* ----------------------------------------------------------
+        8. Shine Slide
+    -----------------------------------------------------------*/
+    .bg-shine {
+        position: relative;
+        overflow: hidden;
+        background: #764ba2;
+    }
+    .bg-shine::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);
+        animation: shine 2s infinite;
+    }
+    @keyframes shine {
+        to { left: 100%; }
+    }
+
+
+    /* ----------------------------------------------------------
+        9. Checkerboard Move
+    -----------------------------------------------------------*/
+    .bg-checker {
+        background-size: 40px 40px;
+        background-image:
+            linear-gradient(45deg,#667eea 25%,transparent 25%),
+            linear-gradient(-45deg,#667eea 25%,transparent 25%),
+            linear-gradient(45deg,transparent 75%,#764ba2 75%),
+            linear-gradient(-45deg,transparent 75%,#764ba2 75%);
+        animation: checkerMove 4s infinite linear;
+    }
+    @keyframes checkerMove {
+        to { background-position: 40px 40px; }
+    }
+
+
+    /* ----------------------------------------------------------
+        10. Clouds / Fog (FULLY WORKING)
+    -----------------------------------------------------------*/
+    .bg-clouds {
+        position: relative;
+        overflow: hidden;
+        background: #764ba2;
+    }
+
+    .bg-clouds::before,
+    .bg-clouds::after {
+        content: "";
+        position: absolute;
+        inset: -40% -40%;
+        background-repeat: no-repeat;
+        filter: blur(25px);
+        opacity: 0.6;
+        animation: cloudsMove 12s linear infinite;
+    }
+
+    /* first cloud layer */
+    .bg-clouds::before {
+        background-image:
+            radial-gradient(circle at 30% 40%, rgba(255,255,255,0.35), transparent 60%),
+            radial-gradient(circle at 70% 60%, rgba(255,255,255,0.25), transparent 60%);
+        animation-duration: 16s;
+    }
+
+    /* second cloud layer */
+    .bg-clouds::after {
+        background-image:
+            radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3), transparent 60%),
+            radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2), transparent 60%);
+        animation-duration: 10s;
+    }
+
+    @keyframes cloudsMove {
+        0%   { transform: translateX(-10%) translateY(-5%); }
+        50%  { transform: translateX(15%) translateY(10%); }
+        100% { transform: translateX(-10%) translateY(-5%); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌈 CSS Background Effects</h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>1. Moving Gradient</h2>
+            <div class="bg-demo bg-gradient"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-1')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-1">&lt;div class="bg-demo bg-gradient"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-1')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-1">.bg-gradient {
+    background: linear-gradient(120deg,#667eea,#764ba2,#f093fb);
+    background-size: 300% 300%;
+    animation: gradMove 8s infinite;
+}
+@keyframes gradMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Floating Circles</h2>
+            <div class="bg-demo bg-floating"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-2')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-2">&lt;div class="bg-demo bg-floating"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-2')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-2">.bg-floating {
+    position: relative;
+    background: #764ba2;
+    overflow: hidden;
+}
+.bg-floating::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,.15);
+    border-radius: 50%;
+    top: -80px;
+    left: -80px;
+    animation: circleMove 6s infinite linear;
+}
+@keyframes circleMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(260px,260px); }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Sliding Stripes</h2>
+            <div class="bg-demo bg-stripes"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-3')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-3">&lt;div class="bg-demo bg-stripes"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-3')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-3">.bg-stripes {
+    background: repeating-linear-gradient(
+        45deg,
+        #667eea 0,
+        #667eea 10px,
+        #764ba2 10px,
+        #764ba2 20px
+    );
+    background-size: 200% 200%;
+    animation: stripesMove 4s infinite linear;
+}
+@keyframes stripesMove {
+    to { background-position: 100% 100%; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Gradient Glow</h2>
+            <div class="bg-demo bg-glow"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-4')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-4">&lt;div class="bg-demo bg-glow"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-4')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-4">.bg-glow {
+    background: radial-gradient(circle,#ffffff70,#667eea,#764ba2);
+    background-size: 200% 200%;
+    animation: glow 6s infinite;
+}
+@keyframes glow {
+    0% { background-position: 30% 30%; }
+    50% { background-position: 70% 70%; }
+    100% { background-position: 30% 30%; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Moving Waves</h2>
+            <div class="bg-demo bg-waves"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-5')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-5">&lt;div class="bg-demo bg-waves"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-5')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-5">.bg-waves {
+    background: 
+        linear-gradient(135deg, #667eea 25%, transparent 25%) -50px 0,
+        linear-gradient(225deg, #667eea 25%, transparent 25%) -50px 0,
+        linear-gradient(315deg, #667eea 25%, transparent 25%),
+        linear-gradient(45deg, #667eea 25%, transparent 25%);
+    background-size: 100px 100px;
+    background-color: #764ba2;
+    animation: waveMove 4s linear infinite;
+}
+@keyframes waveMove {
+    0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+    100% { background-position: 100px 100px, 100px 100px, -100px -100px, -100px -100px; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Noise Animation</h2>
+            <div class="bg-demo bg-noise"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-6')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-6">&lt;div class="bg-demo bg-noise"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-6')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-6">.bg-noise{
+    background-image:
+        radial-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 6px 6px, 12px 12px;
+    background-position: 0px 0px, 3px 3px;
+    animation: noiseShift 0.6s steps(4, end) infinite;
+    background-color: #764ba2;
+}
+@keyframes noiseShift {
+    0%   { background-position: 0 0, 3px 3px; }
+    50%  { background-position: 15px 10px, -10px -8px; }
+    100% { background-position: 0 0, 3px 3px; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>7. Border Glow</h2>
+            <div class="bg-demo bg-border-glow"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-7')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-7">&lt;div class="bg-demo bg-border-glow"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-7')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-7">.bg-border-glow {
+    position: relative;
+    background: #667eea;
+}
+.bg-border-glow::after {
+    content: "";
+    position: absolute;
+    top: -4px; left: -4px; right: -4px; bottom: -4px;
+    background: linear-gradient(45deg,#667eea,#764ba2,#f093fb);
+    border-radius: 20px;
+    z-index: -1;
+    background-size: 200% 200%;
+    animation: gradMove 6s infinite;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>8. Shine Slide</h2>
+            <div class="bg-demo bg-shine"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-8')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-8">&lt;div class="bg-demo bg-shine"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-8')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-8">.bg-shine {
+    position: relative;
+    overflow: hidden;
+    background: #764ba2;
+}
+.bg-shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);
+    animation: shine 2s infinite;
+}
+@keyframes shine {
+    to { left: 100%; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>9. Checkerboard Move</h2>
+            <div class="bg-demo bg-checker"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-9')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-9">&lt;div class="bg-demo bg-checker"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-9')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-9">.bg-checker {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(45deg,#667eea 25%,transparent 25%),
+        linear-gradient(-45deg,#667eea 25%,transparent 25%),
+        linear-gradient(45deg,transparent 75%,#764ba2 75%),
+        linear-gradient(-45deg,transparent 75%,#764ba2 75%);
+    animation: checkerMove 4s infinite linear;
+}
+@keyframes checkerMove {
+    to { background-position: 40px 40px; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>10. Clouds / Fog</h2>
+            <div class="bg-demo bg-clouds"></div>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-10')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-10">&lt;div class="bg-demo bg-clouds"&gt;&lt;/div&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-10')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-10">.bg-clouds {
+    position: relative;
+    overflow: hidden;
+    background: #764ba2;
+}
+
+.bg-clouds::before,
+.bg-clouds::after {
+    content: "";
+    position: absolute;
+    inset: -40% -40%;
+    background-repeat: no-repeat;
+    filter: blur(25px);
+    opacity: 0.6;
+    animation: cloudsMove 12s linear infinite;
+}
+
+/* first cloud layer */
+.bg-clouds::before {
+    background-image:
+        radial-gradient(circle at 30% 40%, rgba(255,255,255,0.35), transparent 60%),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,0.25), transparent 60%);
+    animation-duration: 16s;
+}
+
+/* second cloud layer */
+.bg-clouds::after {
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3), transparent 60%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2), transparent 60%);
+    animation-duration: 10s;
+}
+
+@keyframes cloudsMove {
+    0%   { transform: translateX(-10%) translateY(-5%); }
+    50%  { transform: translateX(15%) translateY(10%); }
+    100% { transform: translateX(-10%) translateY(-5%); }
+}</pre>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function copyCode(buttonElement, codeId) {
+        const codeBlock = document.getElementById(codeId);
+        
+        // Use the codeBlock's text content for copying
+        const codeToCopy = codeBlock.textContent;
+
+        // Try to use the modern Clipboard API
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                buttonElement.textContent = 'Copied!';
+                setTimeout(() => {
+                    buttonElement.textContent = 'Copy';
+                }, 1500);
+            }).catch(err => {
+                fallbackCopy(codeToCopy, buttonElement);
+            });
+        } else {
+            // Fallback for older browsers
+            fallbackCopy(codeToCopy, buttonElement);
+        }
+    }
+
+    function fallbackCopy(text, buttonElement) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed'; // Avoid scrolling to bottom
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            buttonElement.textContent = 'Copied!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+            buttonElement.textContent = 'Error!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>

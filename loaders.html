@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Loaders Collection with Copy</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        padding: 40px 20px;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        color: white;
+        margin-bottom: 50px;
+        font-size: 3em;
+        text-shadow: 2px 2px 4px rgba(0,0,0,.3);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.2);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.3em;
+    }
+
+    .loader-box {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* CODE BLOCK STYLES */
+    .code-section {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .code-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+    }
+    
+    .code-header h3 {
+        font-size: 1em;
+        color: #333;
+    }
+    
+    .copy-btn {
+        padding: 5px 10px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.8em;
+        transition: background 0.2s;
+    }
+    
+    .copy-btn:hover {
+        background: #764ba2;
+    }
+
+    .code-block {
+        display: block;
+        background: #f4f4f4;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 0.8em;
+        overflow-x: auto;
+        color: #333;
+        white-space: pre; 
+        position: relative;
+        margin: 0;
+    }
+
+
+    /* ------------------ LOADERS ---------------------- */
+
+    /* 1. Spinner (Uses @keyframes spin) */
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 6px solid #ddd;
+        border-top-color: #667eea;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* 2. Dual Ring (Uses @keyframes spin) */
+    .dual-ring {
+        width: 55px;
+        height: 55px;
+        border: 6px solid transparent;
+        border-top: 6px solid #764ba2;
+        border-left: 6px solid #667eea;
+        border-radius: 50%;
+        animation: spin 1.2s linear infinite;
+    }
+
+    /* 3. Pulse */
+    .pulse {
+        width: 25px;
+        height: 25px;
+        background: #667eea;
+        border-radius: 50%;
+        animation: pulser 0.8s infinite alternate;
+    }
+    @keyframes pulser {
+        to { transform: scale(1.7); opacity: .5; }
+    }
+
+    /* 4. Three Dots */
+    .dots span {
+        width: 12px;
+        height: 12px;
+        background: #764ba2;
+        display: inline-block;
+        border-radius: 50%;
+        margin: 0 5px;
+        animation: dot 0.6s infinite alternate;
+    }
+    .dots span:nth-child(2) { animation-delay: .2s; }
+    .dots span:nth-child(3) { animation-delay: .4s; }
+    @keyframes dot {
+        to { transform: translateY(-10px); opacity: .4; }
+    }
+
+    /* 5. Bars */
+    .bars {
+        display: flex;
+        gap: 5px;
+    }
+    .bars div {
+        width: 10px;
+        height: 40px;
+        background: #667eea;
+        animation: bars 0.7s infinite alternate;
+    }
+    .bars div:nth-child(2) { animation-delay: .2s; }
+    .bars div:nth-child(3) { animation-delay: .4s; }
+    .bars div:nth-child(4) { animation-delay: .6s; }
+    @keyframes bars {
+        to { height: 10px; opacity: .4; }
+    }
+
+    /* 6. Square Rotate */
+    .square {
+        width: 40px;
+        height: 40px;
+        background: #764ba2;
+        animation: sq 1s infinite ease-in-out;
+    }
+    @keyframes sq {
+        25% { transform: rotate(90deg) scale(1.1); } /* Added scale for visual interest */
+        50% { transform: rotate(180deg) scale(1); }
+        75% { transform: rotate(270deg) scale(1.1); }
+        100% { transform: rotate(360deg) scale(1); }
+    }
+
+    /* 7. Ripple Circle */
+    .ripple {
+        width: 60px;
+        height: 60px;
+        border: 4px solid #667eea;
+        border-radius: 50%;
+        animation: rip 1.2s infinite;
+    }
+    @keyframes rip {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* 8. Ring Loader (Uses @keyframes rotate) */
+    .ring {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #ddd;
+        border-top: 5px solid transparent;
+        border-radius: 50%;
+        animation: rotate 0.8s infinite linear;
+    }
+    @keyframes rotate {
+        to { transform: rotate(360deg); }
+    }
+
+    /* 9. Liquid Loader */
+    .liquid {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#667eea,#764ba2);
+        animation: liquid 1.2s infinite alternate;
+    }
+    @keyframes liquid {
+        to { border-radius: 20%; transform: rotate(30deg); }
+    }
+
+    /* 10. Flip Loader */
+    .flip {
+        width: 45px;
+        height: 45px;
+        background: #4facfe;
+        animation: flip 1s infinite;
+    }
+    @keyframes flip {
+        0% { transform: perspective(80px) rotateX(0) rotateY(0); }
+        50% { transform: perspective(80px) rotateX(-180deg) rotateY(0); }
+        100% { transform: perspective(80px) rotateX(-180deg) rotateY(-180deg); }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⏳ CSS Loaders Collection</h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>1. Spinner</h2>
+            <div class="loader-box"><div class="spinner"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-1')">Copy</button></div>
+                <pre class="code-block" id="html-1">&lt;div class="spinner"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-1')">Copy</button></div>
+                <pre class="code-block" id="css-1">.spinner {
+    width: 50px; height: 50px;
+    border: 6px solid #ddd;
+    border-top-color: #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Dual Ring</h2>
+            <div class="loader-box"><div class="dual-ring"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-2')">Copy</button></div>
+                <pre class="code-block" id="html-2">&lt;div class="dual-ring"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-2')">Copy</button></div>
+                <pre class="code-block" id="css-2">.dual-ring {
+    width: 55px; height: 55px;
+    border: 6px solid transparent;
+    border-top: 6px solid #764ba2;
+    border-left: 6px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Pulse</h2>
+            <div class="loader-box"><div class="pulse"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-3')">Copy</button></div>
+                <pre class="code-block" id="html-3">&lt;div class="pulse"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-3')">Copy</button></div>
+                <pre class="code-block" id="css-3">.pulse {
+    width: 25px; height: 25px;
+    background: #667eea;
+    border-radius: 50%;
+    animation: pulser 0.8s infinite alternate;
+}
+@keyframes pulser {
+    to { transform: scale(1.7); opacity: .5; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Three Dots</h2>
+            <div class="loader-box">
+                <div class="dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-4')">Copy</button></div>
+                <pre class="code-block" id="html-4">&lt;div class="dots"&gt;
+    &lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-4')">Copy</button></div>
+                <pre class="code-block" id="css-4">.dots span {
+    width: 12px; height: 12px;
+    background: #764ba2;
+    display: inline-block;
+    border-radius: 50%;
+    animation: dot 0.6s infinite alternate;
+}
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes dot {
+    to { transform: translateY(-10px); opacity: .4; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Bars Loader</h2>
+            <div class="loader-box">
+                <div class="bars">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-5')">Copy</button></div>
+                <pre class="code-block" id="html-5">&lt;div class="bars"&gt;
+    &lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;&lt;div&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-5')">Copy</button></div>
+                <pre class="code-block" id="css-5">.bars { display: flex; gap: 5px; }
+.bars div {
+    width: 10px; height: 40px;
+    background: #667eea;
+    animation: bars 0.7s infinite alternate;
+}
+.bars div:nth-child(2) { animation-delay: .2s; }
+.bars div:nth-child(3) { animation-delay: .4s; }
+.bars div:nth-child(4) { animation-delay: .6s; }
+@keyframes bars {
+    to { height: 10px; opacity: .4; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Rotating Square</h2>
+            <div class="loader-box"><div class="square"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-6')">Copy</button></div>
+                <pre class="code-block" id="html-6">&lt;div class="square"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-6')">Copy</button></div>
+                <pre class="code-block" id="css-6">.square {
+    width: 40px; height: 40px;
+    background: #764ba2;
+    animation: sq 1s infinite ease-in-out;
+}
+@keyframes sq {
+    25% { transform: rotate(90deg); }
+    50% { transform: rotate(180deg); }
+    75% { transform: rotate(270deg); }
+    100% { transform: rotate(360deg); }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>7. Ripple Loader</h2>
+            <div class="loader-box"><div class="ripple"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-7')">Copy</button></div>
+                <pre class="code-block" id="html-7">&lt;div class="ripple"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-7')">Copy</button></div>
+                <pre class="code-block" id="css-7">.ripple {
+    width: 60px; height: 60px;
+    border: 4px solid #667eea;
+    border-radius: 50%;
+    animation: rip 1.2s infinite;
+}
+@keyframes rip {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>8. Ring Loader</h2>
+            <div class="loader-box"><div class="ring"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-8')">Copy</button></div>
+                <pre class="code-block" id="html-8">&lt;div class="ring"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-8')">Copy</button></div>
+                <pre class="code-block" id="css-8">.ring {
+    width: 50px; height: 50px;
+    border: 5px solid #ddd;
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    animation: rotate 0.8s infinite linear;
+}
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>9. Liquid Loader</h2>
+            <div class="loader-box"><div class="liquid"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-9')">Copy</button></div>
+                <pre class="code-block" id="html-9">&lt;div class="liquid"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-9')">Copy</button></div>
+                <pre class="code-block" id="css-9">.liquid {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    animation: liquid 1.2s infinite alternate;
+}
+@keyframes liquid {
+    to { border-radius: 20%; transform: rotate(30deg); }
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>10. Flip Loader</h2>
+            <div class="loader-box"><div class="flip"></div></div>
+            <div class="code-section">
+                <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-10')">Copy</button></div>
+                <pre class="code-block" id="html-10">&lt;div class="flip"&gt;&lt;/div&gt;</pre>
+                <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-10')">Copy</button></div>
+                <pre class="code-block" id="css-10">.flip {
+    width: 45px; height: 45px;
+    background: #4facfe;
+    animation: flip 1s infinite;
+}
+@keyframes flip {
+    0% { transform: perspective(80px) rotateX(0) rotateY(0); }
+    50% { transform: perspective(80px) rotateX(-180deg) rotateY(0); }
+    100% { transform: perspective(80px) rotateX(-180deg) rotateY(-180deg); }
+}</pre>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function copyCode(buttonElement, codeId) {
+        const codeBlock = document.getElementById(codeId);
+        
+        // Use the codeBlock's text content for copying
+        const codeToCopy = codeBlock.textContent;
+
+        // Try to use the modern Clipboard API
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                buttonElement.textContent = 'Copied!';
+                setTimeout(() => {
+                    buttonElement.textContent = 'Copy';
+                }, 1500);
+            }).catch(err => {
+                fallbackCopy(codeToCopy, buttonElement);
+            });
+        } else {
+            // Fallback for older browsers
+            fallbackCopy(codeToCopy, buttonElement);
+        }
+    }
+
+    function fallbackCopy(text, buttonElement) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed'; 
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            buttonElement.textContent = 'Copied!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+            buttonElement.textContent = 'Error!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>

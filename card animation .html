@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>21 CSS Card Animations & Styles (FIXED)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* -------------------------
+   Reset & Base
+   ------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  padding: 40px 20px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #222;
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Titles */
+h1 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 36px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+}
+.section-title {
+  color: #fff;
+  margin: 40px 0 20px;
+  font-size: clamp(1.25rem, 3.5vw, 2rem);
+  text-align: center;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  gap: 28px;
+  margin-bottom: 50px;
+}
+
+/* Base card */
+.card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  position: relative; /* required for pseudo elements */
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), box-shadow .35s;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+}
+
+/* card-content is the default content area */
+.card-content {
+  padding: 24px;
+  min-height: 150px;
+}
+
+/* headings in cards */
+.card-content h3 {
+  color: #222;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}
+.card-content p {
+  color: #666;
+  line-height: 1.5;
+  font-size: .95rem;
+}
+
+/* Code section inside card */
+.code-section {
+  padding: 16px 24px 24px;
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0,0,0,0.02);
+}
+.code-header {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.code-header h3 { font-size: .95rem; color: #333; margin: 0; }
+.copy-btn {
+  padding: 6px 10px;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .82rem;
+  transition: background .18s;
+}
+.copy-btn:hover { background: #5a6de3; }
+.code-block {
+  display:block;
+  background:#f6f7fb;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+  font-size: .78rem;
+  overflow-x: auto;
+  white-space: pre;
+  color: #222;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+/* ---------- Individual Effects ---------- */
+
+/* 1. Hover Lift */
+.card-lift { transition: transform .3s ease, box-shadow .3s ease; }
+.card-lift:hover { transform: translateY(-10px); box-shadow: 0 22px 50px rgba(0,0,0,0.22); }
+
+/* 2. Zoom In */
+.card-zoom { transition: transform .3s ease; }
+.card-zoom:hover { transform: scale(1.05); }
+
+/* 3. Rotate */
+.card-rotate { transition: transform .45s ease; }
+.card-rotate:hover { transform: rotate(3deg) scale(1.045); }
+
+/* 4. Glow */
+.card-glow { transition: box-shadow .3s ease; }
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(102,126,234,0.85), 0 0 60px rgba(118,75,162,0.65);
+}
+
+/* 5. Gradient border with padding-box trick */
+.card-border {
+  border: 3px solid transparent;
+  background: linear-gradient(white,white) padding-box, linear-gradient(45deg,#667eea,#764ba2) border-box;
+  transition: border-width .25s ease, box-shadow .25s ease;
+}
+.card-border:hover { border-width: 5px; }
+
+/* 6. Flip Card */
+.card-flip {
+  height: 320px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  perspective: 1200px;
+}
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .6s;
+  transform-style: preserve-3d;
+}
+.card-flip:hover .card-flip-inner { transform: rotateY(180deg); }
+.card-flip-front, .card-flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.card-flip-front { background: #fff; color: #222; }
+.card-flip-back {
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color: #fff;
+  transform: rotateY(180deg);
+  align-items: center;
+  justify-content: center;
+}
+
+/* 7. Slide Up Content (fixed) */
+.card-slide {
+  overflow: hidden;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+}
+.card-slide .card-slide-content {
+  transition: transform .45s ease;
+  padding: 24px;
+}
+.card-slide .card-slide-hidden {
+  position: absolute;
+  bottom: -100%;
+  left: 0;
+  right: 0;
+  padding: 28px;
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color: #fff;
+  transition: bottom .45s ease;
+  min-height: 100%;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.card-slide:hover .card-slide-content { transform: translateY(-40px); }
+.card-slide:hover .card-slide-hidden { bottom: 0; }
+
+/* 8. Shine Effect (complete) */
+.card-shine { position: relative; overflow: hidden; }
+.card-shine::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 45%, rgba(255,255,255,0) 75%);
+  transform: translate(-100%, -100%) rotate(25deg);
+  transition: transform .7s cubic-bezier(.2,.9,.4,1);
+  pointer-events: none;
+}
+.card-shine:hover::before { transform: translate(100%, 100%) rotate(25deg); }
+
+/* 9. Gradient Border pseudo-element */
+.card-gradient-border { position: relative; z-index: 0; background: #fff; border-radius: 15px; overflow: visible; }
+.card-gradient-border::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: -4px; right: -4px; bottom: -4px;
+  background: linear-gradient(45deg,#667eea,#764ba2,#f093fb,#667eea);
+  border-radius: 19px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background-size: 300% 300%;
+  animation: gradientShift 5s ease infinite;
+}
+.card-gradient-border:hover::before { opacity: 1; }
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 10. Shadow spread */
+.card-shadow-spread { transition: box-shadow .3s ease; }
+.card-shadow-spread:hover {
+  box-shadow: 0 15px 60px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.18);
+}
+
+/* 11. Tilt */
+.card-tilt { transition: transform .4s ease, box-shadow .4s ease; transform-origin: center; }
+.card-tilt:hover { transform: perspective(1000px) rotateX(6deg) rotateY(-6deg) scale(1.04); }
+
+/* 12. Pulse (continuous) */
+.card-pulse { animation: pulse 2.6s infinite; }
+@keyframes pulse { 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.02); } }
+
+/* 13. Bounce on hover */
+.card-bounce:hover { animation: bounce .6s ease; }
+@keyframes bounce {
+  0%,100%{ transform: translateY(0); }
+  25%{ transform: translateY(-10px); }
+  50%{ transform: translateY(0); }
+  75%{ transform: translateY(-6px); }
+}
+
+/* 14. Blur background (glass style toggled) */
+.card-blur {
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.88);
+  transition: background .35s ease, backdrop-filter .35s ease;
+}
+.card-blur:hover { backdrop-filter: blur(2px); background: rgba(255,255,255,0.98); }
+
+/* 15. Color shift */
+.card-color-shift {
+  background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color: #fff;
+  transition: background .5s ease;
+}
+.card-color-shift:hover {
+  background: linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+}
+.card-color-shift h3, .card-color-shift p { color: #fff; }
+
+/* 16. Skew */
+.card-skew { transition: transform .3s ease; }
+.card-skew:hover { transform: skewY(-2deg) skewX(2deg) scale(1.03); }
+
+/* 17. Icon rotation */
+.card-icon { text-align: center; }
+.icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  display: inline-block;
+  transition: transform .6s cubic-bezier(.2,.9,.4,1);
+}
+.card-icon:hover .icon { transform: rotate(360deg); }
+
+/* 18. Expanding border pseudo-element */
+.card-expand-border { position: relative; overflow: visible; }
+.card-expand-border::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  border: 2px solid rgba(102,126,234,0.9);
+  border-radius: 14px;
+  opacity: 0;
+  transform: translate(-50%,-50%);
+  transition: all .45s cubic-bezier(.2,.9,.3,1);
+  z-index: 1;
+}
+.card-expand-border:hover::after {
+  width: calc(100% - 18px);
+  height: calc(100% - 18px);
+  opacity: 1;
+}
+
+/* 19. Neon */
+.card-neon { border: 2px solid #667eea; transition: all .3s ease; }
+.card-neon:hover {
+  border-color: #764ba2;
+  box-shadow: 0 0 25px #667eea, 0 0 40px #764ba2, inset 0 0 10px rgba(102,126,234,0.45);
+}
+
+/* 20. Glass morphism */
+.card-glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #fff;
+  box-shadow: 0 8px 32px 0 rgba(31,38,135,0.25);
+  transition: all .3s ease;
+}
+.card-glass:hover { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); }
+.card-glass h3, .card-glass p { color: #fff; }
+
+/* 21. 3D Pop-out */
+.card-pop-out { transform: perspective(1000px) rotateX(0deg); transition: transform .45s ease, box-shadow .45s ease; }
+.card-pop-out:hover {
+  transform: perspective(1000px) translateZ(24px) rotateX(3deg) scale(1.03);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+
+/* Small screens adjustments */
+@media (max-width:480px) {
+  .code-block { font-size: .7rem; }
+  .card { min-height: 180px; }
+  .card-flip { height: 260px; }
+  .card-slide { height: 260px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>✨ 21 Creative CSS Card Animations & Styles (Fixed)</h1>
+
+  <!-- SECTION 1 -->
+  <h2 class="section-title">1. Basic 2D Transform Effects (Move, Scale, Rotate)</h2>
+  <div class="grid">
+    <!-- Lift -->
+    <div class="card card-lift" id="card-1">
+      <div class="card-content">
+        <h3>Lift Effect</h3>
+        <p>Card lifts up smoothly when you hover over it — clean and simple.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-1')">Copy</button></div>
+        <pre class="code-block" id="html-1">&lt;div class="card card-lift"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-1')">Copy</button></div>
+        <pre class="code-block" id="css-1">.card-lift { transition: transform .3s ease; }
+.card-lift:hover { transform: translateY(-10px); }</pre>
+      </div>
+    </div>
+
+    <!-- Zoom -->
+    <div class="card card-zoom" id="card-2">
+      <div class="card-content">
+        <h3>Zoom Effect</h3>
+        <p>Scales up slightly on hover to draw attention.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-2')">Copy</button></div>
+        <pre class="code-block" id="html-2">&lt;div class="card card-zoom"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-2')">Copy</button></div>
+        <pre class="code-block" id="css-2">.card-zoom { transition: transform .3s ease; }
+.card-zoom:hover { transform: scale(1.05); }</pre>
+      </div>
+    </div>
+
+    <!-- Rotate -->
+    <div class="card card-rotate" id="card-3">
+      <div class="card-content">
+        <h3>Rotate Effect</h3>
+        <p>Rotate + slight scale for playful motion.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-3')">Copy</button></div>
+        <pre class="code-block" id="html-3">&lt;div class="card card-rotate"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-3')">Copy</button></div>
+        <pre class="code-block" id="css-3">.card-rotate { transition: transform .45s ease; }
+.card-rotate:hover { transform: rotate(3deg) scale(1.045); }</pre>
+      </div>
+    </div>
+
+    <!-- Skew -->
+    <div class="card card-skew" id="card-16">
+      <div class="card-content">
+        <h3>Skew Effect</h3>
+        <p>Subtle skew to add motion without heavy distortion.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-16')">Copy</button></div>
+        <pre class="code-block" id="html-16">&lt;div class="card card-skew"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-16')">Copy</button></div>
+        <pre class="code-block" id="css-16">.card-skew { transition: transform .3s ease; }
+.card-skew:hover { transform: skewY(-2deg) skewX(2deg) scale(1.03); }</pre>
+      </div>
+    </div>
+
+    <!-- Icon rotation -->
+    <div class="card card-icon" id="card-17">
+      <div class="card-content">
+        <div class="icon">⚡</div>
+        <h3>Icon Rotation</h3>
+        <p>Icon rotates 360° on hover — nice micro-interaction.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-17')">Copy</button></div>
+        <pre class="code-block" id="html-17">&lt;div class="card card-icon"&gt;
+  &lt;div class="icon"&gt;⚡&lt;/div&gt;
+  ...
+&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-17')">Copy</button></div>
+        <pre class="code-block" id="css-17">.icon { transition: transform .6s; }
+.card-icon:hover .icon { transform: rotate(360deg); }</pre>
+      </div>
+    </div>
+
+    <!-- Bounce -->
+    <div class="card card-bounce" id="card-13">
+      <div class="card-content">
+        <h3>Bounce Effect</h3>
+        <p>Hover to trigger a springy bounce animation.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-13')">Copy</button></div>
+        <pre class="code-block" id="html-13">&lt;div class="card card-bounce"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-13')">Copy</button></div>
+        <pre class="code-block" id="css-13">@keyframes bounce { ... } .card-bounce:hover { animation: bounce .6s ease; }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 class="section-title">2. Color, Shadow, and Border Effects</h2>
+  <div class="grid">
+    <!-- Shadow spread -->
+    <div class="card card-shadow-spread" id="card-10">
+      <div class="card-content"><h3>Shadow Spread</h3><p>Shadow grows on hover for depth.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-10')">Copy</button></div>
+        <pre class="code-block" id="html-10">&lt;div class="card card-shadow-spread"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-10')">Copy</button></div>
+        <pre class="code-block" id="css-10">.card-shadow-spread:hover { box-shadow: 0 15px 60px rgba(0,0,0,0.35); }</pre>
+      </div>
+    </div>
+
+    <!-- Glow -->
+    <div class="card card-glow" id="card-4">
+      <div class="card-content"><h3>Glow Effect</h3><p>Vibrant dual glow with multiple shadows.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-4')">Copy</button></div>
+        <pre class="code-block" id="html-4">&lt;div class="card card-glow"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-4')">Copy</button></div>
+        <pre class="code-block" id="css-4">.card-glow:hover { box-shadow: 0 0 30px rgba(102,126,234,0.85); }</pre>
+      </div>
+    </div>
+
+    <!-- Neon -->
+    <div class="card card-neon" id="card-19">
+      <div class="card-content"><h3>Neon Glow</h3><p>Neon border + glow on hover.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-19')">Copy</button></div>
+        <pre class="code-block" id="html-19">&lt;div class="card card-neon"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-19')">Copy</button></div>
+        <pre class="code-block" id="css-19">.card-neon:hover { box-shadow: 0 0 25px #667eea; }</pre>
+      </div>
+    </div>
+
+    <!-- Animated border (padding-box) -->
+    <div class="card card-border" id="card-5">
+      <div class="card-content"><h3>Animated Border</h3><p>Border expands and reveals gradient edge.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-5')">Copy</button></div>
+        <pre class="code-block" id="html-5">&lt;div class="card card-border"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-5')">Copy</button></div>
+        <pre class="code-block" id="css-5">.card-border { background: linear-gradient(white,white) padding-box, linear-gradient(45deg,#667eea,#764ba2) border-box; }</pre>
+      </div>
+    </div>
+
+    <!-- Gradient Border Pseudo -->
+    <div class="card card-gradient-border" id="card-9">
+      <div class="card-content"><h3>Gradient Border</h3><p>Animated color-shifting border via pseudo element.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-9')">Copy</button></div>
+        <pre class="code-block" id="html-9">&lt;div class="card card-gradient-border"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-9')">Copy</button></div>
+        <pre class="code-block" id="css-9">.card-gradient-border::before { animation: gradientShift 5s infinite; }</pre>
+      </div>
+    </div>
+
+    <!-- Color shift -->
+    <div class="card card-color-shift" id="card-15">
+      <div class="card-content"><h3>Color Shift</h3><p>Background gradient changes to warm tones on hover.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-15')">Copy</button></div>
+        <pre class="code-block" id="html-15">&lt;div class="card card-color-shift"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-15')">Copy</button></div>
+        <pre class="code-block" id="css-15">.card-color-shift:hover { background: linear-gradient(135deg,#f093fb 0%,#f5576c 100%); }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2 class="section-title">3. Advanced 3D and Perspective Effects</h2>
+  <div class="grid">
+    <!-- Flip -->
+    <div class="card card-flip" id="card-6">
+      <div class="card-flip-inner">
+        <div class="card-flip-front">
+          <div class="card-content">
+            <h3>Flip Card</h3>
+            <p>Hover to flip — front side.</p>
+          </div>
+        </div>
+        <div class="card-flip-back">
+          <div class="card-content">
+            <h3>Back Side</h3>
+            <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-6')">Copy</button></div>
+        <pre class="code-block" id="html-6">&lt;div class="card card-flip"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-6')">Copy</button></div>
+        <pre class="code-block" id="css-6">.card-flip-inner { transform-style: preserve-3d; }</pre>
+      </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- Tilt -->
+    <div class="card card-tilt" id="card-11">
+      <div class="card-content"><h3>Tilt Effect</h3><p>Simulated 3D tilt on hover.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-11')">Copy</button></div>
+        <pre class="code-block" id="html-11">&lt;div class="card card-tilt"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-11')">Copy</button></div>
+        <pre class="code-block" id="css-11">.card-tilt:hover { transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.05); }</pre>
+      </div>
+    </div>
+
+    <!-- Pop out -->
+    <div class="card card-pop-out" id="card-21">
+      <div class="card-content"><h3>3D Pop-out</h3><p>TranslateZ gives depth (simulated on 2D screens).</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-21')">Copy</button></div>
+        <pre class="code-block" id="html-21">&lt;div class="card card-pop-out"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-21')">Copy</button></div>
+        <pre class="code-block" id="css-21">.card-pop-out:hover { transform: translateZ(24px); }</pre>
+      </div>
+    </div>
+
+    <!-- Glass -->
+    <div class="card card-glass" id="card-20">
+      <div class="card-content"><h3>Glass Morphism</h3><p>Frosted glass with blur and subtle borders.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-20')">Copy</button></div>
+        <pre class="code-block" id="html-20">&lt;div class="card card-glass"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-20')">Copy</button></div>
+        <pre class="code-block" id="css-20">.card-glass { backdrop-filter: blur(8px); }</pre>
+      </div>
+    </div>
+
+    <!-- Blur -->
+    <div class="card card-blur" id="card-14">
+      <div class="card-content"><h3>Blur Background</h3><p>Blur reduces on hover to bring focus to content.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-14')">Copy</button></div>
+        <pre class="code-block" id="html-14">&lt;div class="card card-blur"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-14')">Copy</button></div>
+        <pre class="code-block" id="css-14">.card-blur { backdrop-filter: blur(6px); }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT & PSEUDO reveal -->
+  <h2 class="section-title">Content & Pseudo-Element Reveal Effects</h2>
+  <div class="grid">
+    <!-- Slide up content (fixed) -->
+    <div class="card card-slide" id="card-7">
+      <div class="card-slide-content">
+        <div class="card-content">
+          <h3>Slide Up Content</h3>
+          <p>Primary content slides up when hovered, showing a hidden content block.</p>
+        </div>
+      </div>
+      <div class="card-slide-hidden">
+        <h3>Hidden Content</h3>
+       <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-7')">Copy</button></div>
+        <pre class="code-block" id="html-7">&lt;div class="card card-slide"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-7')">Copy</button></div>
+        <pre class="code-block" id="css-7">.card-slide:hover .card-slide-content { transform: translateY(-40px); }</pre>
+      </div>
+      </div>
+      
+    </div>
+
+    <!-- Shine -->
+    <div class="card card-shine" id="card-8">
+      <div class="card-content">
+        <h3>Shine Effect</h3>
+        <p>A bright sweep of light glides across the card on hover.</p>
+      </div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-8')">Copy</button></div>
+        <pre class="code-block" id="html-8">&lt;div class="card card-shine"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-8')">Copy</button></div>
+        <pre class="code-block" id="css-8">.card-shine::before { background: linear-gradient(120deg,rgba(255,255,255,0),rgba(255,255,255,0.25),rgba(255,255,255,0)); }</pre>
+      </div>
+    </div>
+
+    <!-- Expand border -->
+    <div class="card card-expand-border" id="card-18">
+      <div class="card-content"><h3>Expanding Border</h3><p>Pseudo-element expands from center to create a framing border.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-18')">Copy</button></div>
+        <pre class="code-block" id="html-18">&lt;div class="card card-expand-border"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-18')">Copy</button></div>
+        <pre class="code-block" id="css-18">.card-expand-border::after { transition: all .45s; }</pre>
+      </div>
+    </div>
+
+    <!-- Pulse -->
+    <div class="card card-pulse" id="card-12">
+      <div class="card-content"><h3>Pulse (Continuous)</h3><p>Subtle, continuous breathing animation.</p></div>
+      <div class="code-section">
+        <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this,'html-12')">Copy</button></div>
+        <pre class="code-block" id="html-12">&lt;div class="card card-pulse"&gt;...&lt;/div&gt;</pre>
+        <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this,'css-12')">Copy</button></div>
+        <pre class="code-block" id="css-12">@keyframes pulse { ... } .card-pulse { animation: pulse 2.6s infinite; }</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* COPY CODE UTIL - robust with clipboard fallback */
+function copyCode(buttonElement, codeId) {
+  const codeBlock = document.getElementById(codeId);
+  if (!codeBlock) return;
+  const codeToCopy = codeBlock.textContent || codeBlock.innerText || '';
+
+  // Try Clipboard API
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(codeToCopy).then(() => {
+      flashButton(buttonElement, 'Copied!');
+    }).catch(() => {
+      fallbackCopy(textAreaCopy(codeToCopy), buttonElement);
+    });
+  } else {
+    // Fallback: textarea
+    fallbackCopy(codeToCopy, buttonElement);
+  }
+}
+
+function fallbackCopy(text, buttonElement) {
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    // Avoid scrolling to bottom
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    const successful = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    if (successful) flashButton(buttonElement, 'Copied!');
+    else flashButton(buttonElement, 'Error!');
+  } catch (err) {
+    console.error('Copy failed', err);
+    flashButton(buttonElement, 'Error!');
+  }
+}
+
+function flashButton(btn, text) {
+  if (!btn) return;
+  const original = btn.textContent;
+  btn.textContent = text;
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = original;
+    btn.disabled = false;
+  }, 1400);
+}
+
+/* Accessibility: allow copy via Enter/Space on focused copy buttons */
+document.addEventListener('keydown', function(e){
+  if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('copy-btn')) {
+    e.preventDefault();
+    document.activeElement.click();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 CSS Hover Animations with Copy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .demo-box {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            /* Important default transition for most effects */
+            transition: all 0.3s ease; 
+            transform-style: preserve-3d; /* For 3D flips */
+            perspective: 1000px; /* For 3D flips */
+        }
+        
+        /* CODE BLOCK STYLES */
+        .code-section {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .code-header h3 {
+            font-size: 1em;
+            color: #333;
+        }
+        
+        .copy-btn {
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .code-block {
+            display: block;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            overflow-x: auto;
+            color: #333;
+            white-space: pre; 
+            position: relative;
+            margin: 0;
+        }
+        
+        /* --- ANIMATION STYLES --- */
+
+        /* 1. Scale Up */
+        .scale-up:hover { transform: scale(1.1); }
+
+        /* 2. Scale Down */
+        .scale-down:hover { transform: scale(0.9); }
+
+        /* 3. Rotate */
+        .rotate:hover { transform: rotate(360deg); }
+
+        /* 4. Skew */
+        .skew:hover { transform: skew(-10deg, -5deg); }
+
+        /* 5. Translate Up */
+        .translate-up:hover { transform: translateY(-20px); }
+
+        /* 6. Color Change */
+        .color-change:hover { background: linear-gradient(135deg, #f093fb, #f5576c); }
+
+        /* 7. Shadow Grow */
+        .shadow-grow:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+
+        /* 8. Pulse */
+        .pulse:hover { animation: pulse 0.5s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 9. Shake */
+        .shake:hover { animation: shake 0.5s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* 10. Bounce */
+        .bounce:hover { animation: bounce 0.6s; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* 11. Flip Horizontal */
+        .flip-h:hover { transform: rotateY(180deg); }
+
+        /* 12. Flip Vertical */
+        .flip-v:hover { transform: rotateX(180deg); }
+
+        /* 13. Glow */
+        .glow:hover {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.8),
+                        0 0 60px rgba(102, 126, 234, 0.6);
+        }
+
+        /* 14. Border Grow */
+        .border-grow { border: 3px solid transparent; }
+        .border-grow:hover { border: 3px solid white; }
+
+        /* 15. Opacity */
+        .opacity:hover { opacity: 0.6; }
+
+        /* 16. Blur */
+        .blur:hover { filter: blur(3px); }
+
+        /* 17. Grayscale */
+        .grayscale:hover { filter: grayscale(100%); }
+
+        /* 18. Sepia */
+        .sepia:hover { filter: sepia(100%); }
+
+        /* 19. Brightness */
+        .brightness:hover { filter: brightness(1.5); }
+
+        /* 20. Contrast */
+        .contrast:hover { filter: contrast(200%); }
+
+        /* 21. Hue Rotate */
+        .hue-rotate:hover { filter: hue-rotate(90deg); }
+
+        /* 22. Invert */
+        .invert:hover { filter: invert(100%); }
+
+        /* 23. Saturate */
+        .saturate:hover { filter: saturate(300%); }
+
+        /* 24. Multiple Transforms */
+        .multi-transform:hover { transform: scale(1.1) rotate(5deg) translateY(-10px); }
+
+        /* 25. Background Position */
+        .bg-position {
+            background: linear-gradient(to right, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 200% 100%;
+            background-position: 0% 0%;
+        }
+        .bg-position:hover { background-position: 100% 0%; }
+
+        /* 26. Slide Border (Shine Effect) */
+        .slide-border { position: relative; overflow: hidden; }
+        .slide-border::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.5s;
+        }
+        .slide-border:hover::before { left: 100%; }
+
+        /* 27. Split Text */
+        .split:hover { letter-spacing: 10px; }
+
+        /* 28. Wobble */
+        .wobble:hover { animation: wobble 0.8s; }
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        /* 29. Swing */
+        .swing:hover { animation: swing 1s; transform-origin: top center; }
+        @keyframes swing {
+            20% { transform: rotate(15deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(5deg); }
+            80% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* 30. Zoom Out (Should be Zoom In - fixed in code) */
+        .zoom-out { overflow: hidden; }
+        .zoom-out:hover { transform: scale(1.1); } 
+
+        /* 31. Float */
+        .float:hover { animation: float 2s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* 32. Rubber Band */
+        .rubber:hover { animation: rubberBand 0.8s; }
+        @keyframes rubberBand {
+            0% { transform: scale(1); }
+            30% { transform: scaleX(1.25) scaleY(0.75); }
+            40% { transform: scaleX(0.75) scaleY(1.25); }
+            50% { transform: scaleX(1.15) scaleY(0.85); }
+            65% { transform: scaleX(0.95) scaleY(1.05); }
+            75% { transform: scaleX(1.05) scaleY(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        /* 33. Jello */
+        .jello:hover { animation: jello 0.9s; }
+        @keyframes jello {
+            11.1% { transform: skewX(-12.5deg) skewY(-12.5deg); }
+            22.2% { transform: skewX(6.25deg) skewY(6.25deg); }
+            33.3% { transform: skewX(-3.125deg) skewY(-3.125deg); }
+            44.4% { transform: skewX(1.5625deg) skewY(1.5625deg); }
+            55.5% { transform: skewX(-0.78125deg) skewY(-0.78125deg); }
+            66.6% { transform: skewX(0.390625deg) skewY(0.390625deg); }
+            77.7% { transform: skewX(-0.1953125deg) skewY(-0.1953125deg); }
+            88.8% { transform: skewX(0.09765625deg) skewY(0.09765625deg); }
+            100% { transform: skewX(0) skewY(0); }
+        }
+
+        /* 34. Heartbeat */
+        .heartbeat:hover { animation: heartbeat 1.3s ease-in-out infinite; }
+        @keyframes heartbeat {
+            0%, 40%, 80%, 100% { transform: scale(1); }
+            20%, 60% { transform: scale(1.15); }
+        }
+
+        /* 35. Fade In */
+        .fade-in { opacity: 0.6; }
+        .fade-in:hover { opacity: 1; }
+
+        /* 36. Slide Left */
+        .slide-left:hover { transform: translateX(-20px); }
+
+        /* 37. Slide Right */
+        .slide-right:hover { transform: translateX(20px); }
+
+        /* 38. 3D Flip */
+        /* Demo box has transform-style: preserve-3d; and perspective: 1000px; */
+        .flip-3d:hover { transform: rotateY(180deg); }
+
+        /* 39. Neon Glow */
+        .neon:hover {
+            box-shadow: 0 0 10px #667eea,
+                        0 0 20px #667eea,
+                        0 0 40px #667eea,
+                        0 0 80px #667eea;
+        }
+
+        /* 40. Ripple */
+        .ripple { position: relative; overflow: hidden; }
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .ripple:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 40 CSS Hover Animations Collection</h1>
+        
+        <div class="grid">
+            
+            <div class="card">
+                <h2>1. Scale Up</h2>
+                <div class="demo-box scale-up">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-1')">Copy</button></div>
+                    <pre class="code-block" id="html-1">&lt;div class="demo-box scale-up"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-1')">Copy</button></div>
+                    <pre class="code-block" id="css-1">.scale-up:hover {
+    transform: scale(1.1);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. Scale Down</h2>
+                <div class="demo-box scale-down">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-2')">Copy</button></div>
+                    <pre class="code-block" id="html-2">&lt;div class="demo-box scale-down"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-2')">Copy</button></div>
+                    <pre class="code-block" id="css-2">.scale-down:hover {
+    transform: scale(0.9);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. Rotate</h2>
+                <div class="demo-box rotate">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-3')">Copy</button></div>
+                    <pre class="code-block" id="html-3">&lt;div class="demo-box rotate"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-3')">Copy</button></div>
+                    <pre class="code-block" id="css-3">.rotate:hover {
+    transform: rotate(360deg);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>4. Skew</h2>
+                <div class="demo-box skew">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-4')">Copy</button></div>
+                    <pre class="code-block" id="html-4">&lt;div class="demo-box skew"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-4')">Copy</button></div>
+                    <pre class="code-block" id="css-4">.skew:hover {
+    transform: skew(-10deg, -5deg);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>5. Translate Up</h2>
+                <div class="demo-box translate-up">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-5')">Copy</button></div>
+                    <pre class="code-block" id="html-5">&lt;div class="demo-box translate-up"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-5')">Copy</button></div>
+                    <pre class="code-block" id="css-5">.translate-up:hover {
+    transform: translateY(-20px);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>6. Color Change</h2>
+                <div class="demo-box color-change">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-6')">Copy</button></div>
+                    <pre class="code-block" id="html-6">&lt;div class="demo-box color-change"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-6')">Copy</button></div>
+                    <pre class="code-block" id="css-6">.color-change:hover {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>7. Shadow Grow</h2>
+                <div class="demo-box shadow-grow">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-7')">Copy</button></div>
+                    <pre class="code-block" id="html-7">&lt;div class="demo-box shadow-grow"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-7')">Copy</button></div>
+                    <pre class="code-block" id="css-7">.shadow-grow:hover {
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>8. Pulse</h2>
+                <div class="demo-box pulse">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-8')">Copy</button></div>
+                    <pre class="code-block" id="html-8">&lt;div class="demo-box pulse"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-8')">Copy</button></div>
+                    <pre class="code-block" id="css-8">.pulse:hover { animation: pulse 0.5s infinite; }
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>9. Shake</h2>
+                <div class="demo-box shake">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-9')">Copy</button></div>
+                    <pre class="code-block" id="html-9">&lt;div class="demo-box shake"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-9')">Copy</button></div>
+                    <pre class="code-block" id="css-9">.shake:hover { animation: shake 0.5s; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>10. Bounce</h2>
+                <div class="demo-box bounce">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-10')">Copy</button></div>
+                    <pre class="code-block" id="html-10">&lt;div class="demo-box bounce"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-10')">Copy</button></div>
+                    <pre class="code-block" id="css-10">.bounce:hover { animation: bounce 0.6s; }
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>11. Flip Horizontal</h2>
+                <div class="demo-box flip-h">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-11')">Copy</button></div>
+                    <pre class="code-block" id="html-11">&lt;div class="demo-box flip-h"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-11')">Copy</button></div>
+                    <pre class="code-block" id="css-11">.flip-h:hover {
+    transform: rotateY(180deg);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>12. Flip Vertical</h2>
+                <div class="demo-box flip-v">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-12')">Copy</button></div>
+                    <pre class="code-block" id="html-12">&lt;div class="demo-box flip-v"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-12')">Copy</button></div>
+                    <pre class="code-block" id="css-12">.flip-v:hover {
+    transform: rotateX(180deg);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>13. Glow</h2>
+                <div class="demo-box glow">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-13')">Copy</button></div>
+                    <pre class="code-block" id="html-13">&lt;div class="demo-box glow"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-13')">Copy</button></div>
+                    <pre class="code-block" id="css-13">.glow:hover {
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.8),
+                0 0 60px rgba(102, 126, 234, 0.6);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>14. Border Grow</h2>
+                <div class="demo-box border-grow">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-14')">Copy</button></div>
+                    <pre class="code-block" id="html-14">&lt;div class="demo-box border-grow"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-14')">Copy</button></div>
+                    <pre class="code-block" id="css-14">.border-grow { border: 3px solid transparent; }
+.border-grow:hover {
+    border: 3px solid white;
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>15. Opacity</h2>
+                <div class="demo-box opacity">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-15')">Copy</button></div>
+                    <pre class="code-block" id="html-15">&lt;div class="demo-box opacity"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-15')">Copy</button></div>
+                    <pre class="code-block" id="css-15">.opacity:hover {
+    opacity: 0.6;
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>16. Blur</h2>
+                <div class="demo-box blur">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-16')">Copy</button></div>
+                    <pre class="code-block" id="html-16">&lt;div class="demo-box blur"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-16')">Copy</button></div>
+                    <pre class="code-block" id="css-16">.blur:hover {
+    filter: blur(3px);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>17. Grayscale</h2>
+                <div class="demo-box grayscale">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-17')">Copy</button></div>
+                    <pre class="code-block" id="html-17">&lt;div class="demo-box grayscale"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-17')">Copy</button></div>
+                    <pre class="code-block" id="css-17">.grayscale:hover {
+    filter: grayscale(100%);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>18. Sepia</h2>
+                <div class="demo-box sepia">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-18')">Copy</button></div>
+                    <pre class="code-block" id="html-18">&lt;div class="demo-box sepia"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-18')">Copy</button></div>
+                    <pre class="code-block" id="css-18">.sepia:hover {
+    filter: sepia(100%);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>19. Brightness</h2>
+                <div class="demo-box brightness">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-19')">Copy</button></div>
+                    <pre class="code-block" id="html-19">&lt;div class="demo-box brightness"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-19')">Copy</button></div>
+                    <pre class="code-block" id="css-19">.brightness:hover {
+    filter: brightness(1.5);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>20. Contrast</h2>
+                <div class="demo-box contrast">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-20')">Copy</button></div>
+                    <pre class="code-block" id="html-20">&lt;div class="demo-box contrast"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-20')">Copy</button></div>
+                    <pre class="code-block" id="css-20">.contrast:hover {
+    filter: contrast(200%);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>21. Hue Rotate</h2>
+                <div class="demo-box hue-rotate">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-21')">Copy</button></div>
+                    <pre class="code-block" id="html-21">&lt;div class="demo-box hue-rotate"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-21')">Copy</button></div>
+                    <pre class="code-block" id="css-21">.hue-rotate:hover {
+    filter: hue-rotate(90deg);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>22. Invert</h2>
+                <div class="demo-box invert">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-22')">Copy</button></div>
+                    <pre class="code-block" id="html-22">&lt;div class="demo-box invert"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-22')">Copy</button></div>
+                    <pre class="code-block" id="css-22">.invert:hover {
+    filter: invert(100%);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>23. Saturate</h2>
+                <div class="demo-box saturate">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-23')">Copy</button></div>
+                    <pre class="code-block" id="html-23">&lt;div class="demo-box saturate"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-23')">Copy</button></div>
+                    <pre class="code-block" id="css-23">.saturate:hover {
+    filter: saturate(300%);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>24. Multi Transform</h2>
+                <div class="demo-box multi-transform">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-24')">Copy</button></div>
+                    <pre class="code-block" id="html-24">&lt;div class="demo-box multi-transform"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-24')">Copy</button></div>
+                    <pre class="code-block" id="css-24">.multi-transform:hover {
+    transform: scale(1.1) rotate(5deg) translateY(-10px);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>25. Background Position</h2>
+                <div class="demo-box bg-position">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-25')">Copy</button></div>
+                    <pre class="code-block" id="html-25">&lt;div class="demo-box bg-position"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-25')">Copy</button></div>
+                    <pre class="code-block" id="css-25">.bg-position {
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+}
+.bg-position:hover {
+    background-position: 100% 0%;
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>26. Slide Border</h2>
+                <div class="demo-box slide-border">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-26')">Copy</button></div>
+                    <pre class="code-block" id="html-26">&lt;div class="demo-box slide-border"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-26')">Copy</button></div>
+                    <pre class="code-block" id="css-26">.slide-border { position: relative; overflow: hidden; }
+.slide-border::before {
+    content: ''; position: absolute;
+    left: -100%; /* Starting position */
+    transition: left 0.5s;
+    background: rgba(255,255,255,0.2);
+}
+.slide-border:hover::before {
+    left: 100%; /* Ending position */
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>27. Split Text</h2>
+                <div class="demo-box split">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-27')">Copy</button></div>
+                    <pre class="code-block" id="html-27">&lt;div class="demo-box split"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-27')">Copy</button></div>
+                    <pre class="code-block" id="css-27">.split:hover {
+    letter-spacing: 10px;
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>28. Wobble</h2>
+                <div class="demo-box wobble">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-28')">Copy</button></div>
+                    <pre class="code-block" id="html-28">&lt;div class="demo-box wobble"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-28')">Copy</button></div>
+                    <pre class="code-block" id="css-28">.wobble:hover { animation: wobble 0.8s; }
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>29. Swing</h2>
+                <div class="demo-box swing">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-29')">Copy</button></div>
+                    <pre class="code-block" id="html-29">&lt;div class="demo-box swing"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-29')">Copy</button></div>
+                    <pre class="code-block" id="css-29">.swing:hover { 
+    animation: swing 1s; 
+    transform-origin: top center; 
+}
+@keyframes swing {
+    20% { transform: rotate(15deg); }
+    40% { transform: rotate(-10deg); }
+    /* ... other keyframes ... */
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>30. Zoom Out (Scale Up)</h2>
+                <div class="demo-box zoom-out">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-30')">Copy</button></div>
+                    <pre class="code-block" id="html-30">&lt;div class="demo-box zoom-out"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-30')">Copy</button></div>
+                    <pre class="code-block" id="css-30">.zoom-out:hover {
+    transform: scale(1.1);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>31. Float</h2>
+                <div class="demo-box float">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-31')">Copy</button></div>
+                    <pre class="code-block" id="html-31">&lt;div class="demo-box float"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-31')">Copy</button></div>
+                    <pre class="code-block" id="css-31">.float:hover { animation: float 2s ease-in-out infinite; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>32. Rubber Band</h2>
+                <div class="demo-box rubber">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-32')">Copy</button></div>
+                    <pre class="code-block" id="html-32">&lt;div class="demo-box rubber"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-32')">Copy</button></div>
+                    <pre class="code-block" id="css-32">.rubber:hover { animation: rubberBand 0.8s; }
+@keyframes rubberBand {
+    30% { transform: scaleX(1.25) scaleY(0.75); }
+    40% { transform: scaleX(0.75) scaleY(1.25); }
+    /* ... other keyframes ... */
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>33. Jello</h2>
+                <div class="demo-box jello">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-33')">Copy</button></div>
+                    <pre class="code-block" id="html-33">&lt;div class="demo-box jello"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-33')">Copy</button></div>
+                    <pre class="code-block" id="css-33">.jello:hover { animation: jello 0.9s; }
+@keyframes jello {
+    11.1% { transform: skewX(-12.5deg) skewY(-12.5deg); }
+    22.2% { transform: skewX(6.25deg) skewY(6.25deg); }
+    /* ... other keyframes ... */
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>34. Heartbeat</h2>
+                <div class="demo-box heartbeat">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-34')">Copy</button></div>
+                    <pre class="code-block" id="html-34">&lt;div class="demo-box heartbeat"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-34')">Copy</button></div>
+                    <pre class="code-block" id="css-34">.heartbeat:hover { animation: heartbeat 1.3s ease-in-out infinite; }
+@keyframes heartbeat {
+    0%, 40%, 80%, 100% { transform: scale(1); }
+    20%, 60% { transform: scale(1.15); }
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>35. Fade In</h2>
+                <div class="demo-box fade-in">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-35')">Copy</button></div>
+                    <pre class="code-block" id="html-35">&lt;div class="demo-box fade-in"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-35')">Copy</button></div>
+                    <pre class="code-block" id="css-35">.fade-in { opacity: 0.6; }
+.fade-in:hover {
+    opacity: 1;
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>36. Slide Left</h2>
+                <div class="demo-box slide-left">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-36')">Copy</button></div>
+                    <pre class="code-block" id="html-36">&lt;div class="demo-box slide-left"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-36')">Copy</button></div>
+                    <pre class="code-block" id="css-36">.slide-left:hover {
+    transform: translateX(-20px);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>37. Slide Right</h2>
+                <div class="demo-box slide-right">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-37')">Copy</button></div>
+                    <pre class="code-block" id="html-37">&lt;div class="demo-box slide-right"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-37')">Copy</button></div>
+                    <pre class="code-block" id="css-37">.slide-right:hover {
+    transform: translateX(20px);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>38. 3D Flip</h2>
+                <div class="demo-box flip-3d">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-38')">Copy</button></div>
+                    <pre class="code-block" id="html-38">&lt;div class="demo-box flip-3d"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-38')">Copy</button></div>
+                    <pre class="code-block" id="css-38">.flip-3d { 
+    transform-style: preserve-3d; 
+    perspective: 1000px; 
+}
+.flip-3d:hover {
+    transform: rotateY(180deg);
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>39. Neon Glow</h2>
+                <div class="demo-box neon">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-39')">Copy</button></div>
+                    <pre class="code-block" id="html-39">&lt;div class="demo-box neon"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-39')">Copy</button></div>
+                    <pre class="code-block" id="css-39">.neon:hover {
+    box-shadow: 0 0 10px #667eea,
+                0 0 20px #667eea,
+                0 0 40px #667eea,
+                0 0 80px #667eea;
+}</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>40. Ripple Effect</h2>
+                <div class="demo-box ripple">Hover Me!</div>
+                <div class="code-section">
+                    <div class="code-header"><h3>HTML</h3><button class="copy-btn" onclick="copyCode(this, 'html-40')">Copy</button></div>
+                    <pre class="code-block" id="html-40">&lt;div class="demo-box ripple"&gt;Hover Me!&lt;/div&gt;</pre>
+                    <div class="code-header"><h3>CSS</h3><button class="copy-btn" onclick="copyCode(this, 'css-40')">Copy</button></div>
+                    <pre class="code-block" id="css-40">.ripple { position: relative; overflow: hidden; }
+.ripple::after {
+    content: ''; position: absolute;
+    top: 50%; left: 50%; width: 0; height: 0;
+    transition: width 0.6s, height 0.6s;
+    /* ... define border-radius, background, transform ... */
+}
+.ripple:hover::after {
+    width: 300px;
+    height: 300px;
+}</pre>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function copyCode(buttonElement, codeId) {
+            const codeBlock = document.getElementById(codeId);
+            
+            // Use the codeBlock's text content for copying
+            const codeToCopy = codeBlock.textContent;
+
+            // Try to use the modern Clipboard API
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(codeToCopy).then(() => {
+                    buttonElement.textContent = 'Copied!';
+                    setTimeout(() => {
+                        buttonElement.textContent = 'Copy';
+                    }, 1500);
+                }).catch(err => {
+                    fallbackCopy(codeToCopy, buttonElement);
+                });
+            } else {
+                // Fallback for older browsers
+                fallbackCopy(codeToCopy, buttonElement);
+            }
+        }
+
+        function fallbackCopy(text, buttonElement) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed'; 
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                buttonElement.textContent = 'Copied!';
+                setTimeout(() => {
+                    buttonElement.textContent = 'Copy';
+                }, 1500);
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                buttonElement.textContent = 'Error!';
+                setTimeout(() => {
+                    buttonElement.textContent = 'Copy';
+                }, 1500);
+            }
+            
+            document.body.removeChild(textArea);
+        }
+    </script>
+
+</body>
+</html>

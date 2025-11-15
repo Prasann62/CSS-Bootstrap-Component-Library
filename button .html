@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Buttons Collection with Copy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); /* Adjusted min-width for better fit */
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Added gap between elements */
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+
+        .demo-btn {
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            border: none;
+            transition: .3s;
+            width: 100%;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none; /* In case it's an anchor tag */
+            display: inline-block;
+        }
+
+        /* CODE BLOCK STYLES */
+        .code-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-header h3 {
+            font-size: 1em;
+            color: #333;
+        }
+        
+        .copy-btn {
+            padding: 5px 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .code-container {
+            position: relative;
+        }
+
+        .code-block {
+            display: block;
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            overflow-x: auto;
+            color: #333;
+            white-space: pre; /* To respect indentation and line breaks */
+        }
+
+
+        /* BUTTON STYLES ----------------------------------- */
+
+        /* 1. Primary */
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+        }
+
+        /* 2. Outline */
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* 3. Glow */
+        .btn-glow {
+            background: #764ba2;
+            color: white;
+            box-shadow: 0 0 15px #764ba2;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 30px #764ba2;
+            transform: scale(1.05);
+        }
+
+        /* 4. Gradient */
+        .btn-gradient {
+            background: linear-gradient(135deg,#667eea,#764ba2,#f093fb);
+            color: white;
+            background-size: 200% 200%;
+            transition: .5s;
+        }
+        .btn-gradient:hover {
+            background-position: 100% 0;
+        }
+
+        /* 5. Neon */
+        .btn-neon {
+            background: black;
+            color: #0ff;
+            border: 2px solid #0ff;
+            text-shadow: 0 0 10px #0ff;
+            box-shadow: 0 0 10px #0ff;
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 25px #0ff;
+        }
+
+        /* 6. Pill */
+        .btn-pill {
+            background: #43e97b;
+            color: white;
+            border-radius: 40px;
+        }
+        .btn-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(67,233,123,.4);
+        }
+
+        /* 7. Danger */
+        .btn-danger {
+            background: #f5576c;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #f093fb;
+        }
+
+        /* 8. Shadow Grow */
+        .btn-shadow {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .btn-shadow:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,.2);
+            transform: translateY(-4px);
+        }
+
+        /* 9. Slide */
+        .btn-slide {
+            background: #764ba2;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-slide::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,.3);
+            transition: .4s;
+            z-index: -1;
+        }
+        .btn-slide:hover::after {
+            left: 100%;
+        }
+
+        /* 10. Scale */
+        .btn-scale {
+            background: #4facfe;
+            color: white;
+        }
+        .btn-scale:hover {
+            transform: scale(1.15);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔥 CSS Buttons Collection</h1>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>1. Primary Button</h2>
+            <button class="demo-btn btn-primary">Click Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-1')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-1">&lt;button class="demo-btn btn-primary"&gt;Click Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-1')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-1">.btn-primary {
+    background: #667eea;
+    color: white;
+}
+.btn-primary:hover {
+    background: #764ba2;
+    transform: translateY(-3px);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. Outline Button</h2>
+            <button class="demo-btn btn-outline">Click Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-2')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-2">&lt;button class="demo-btn btn-outline"&gt;Click Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-2')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-2">.btn-outline {
+    background: transparent;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+.btn-outline:hover {
+    background: #667eea;
+    color: white;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>3. Glow Button</h2>
+            <button class="demo-btn btn-glow">Click Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-3')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-3">&lt;button class="demo-btn btn-glow"&gt;Click Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-3')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-3">.btn-glow {
+    background: #764ba2;
+    color: white;
+    box-shadow: 0 0 15px #764ba2;
+}
+.btn-glow:hover {
+    box-shadow: 0 0 30px #764ba2;
+    transform: scale(1.05);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Gradient Button</h2>
+            <button class="demo-btn btn-gradient">Click Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-4')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-4">&lt;button class="demo-btn btn-gradient"&gt;Click Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-4')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-4">.btn-gradient {
+    background: linear-gradient(135deg,#667eea,#764ba2,#f093fb);
+    color: white;
+    background-size: 200% 200%;
+    transition: .5s;
+}
+.btn-gradient:hover {
+    background-position: 100% 0;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Neon Button</h2>
+            <button class="demo-btn btn-neon">Click Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-5')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-5">&lt;button class="demo-btn btn-neon"&gt;Click Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-5')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-5">.btn-neon {
+    background: black;
+    color: #0ff;
+    border: 2px solid #0ff;
+    text-shadow: 0 0 10px #0ff;
+    box-shadow: 0 0 10px #0ff;
+}
+.btn-neon:hover {
+    box-shadow: 0 0 25px #0ff;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Pill Button</h2>
+            <button class="demo-btn btn-pill">Click Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-6')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-6">&lt;button class="demo-btn btn-pill"&gt;Click Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-6')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-6">.btn-pill {
+    background: #43e97b;
+    color: white;
+    border-radius: 40px;
+}
+.btn-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(67,233,123,.4);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>7. Danger Button</h2>
+            <button class="demo-btn btn-danger">Delete</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-7')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-7">&lt;button class="demo-btn btn-danger"&gt;Delete&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-7')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-7">.btn-danger {
+    background: #f5576c;
+    color: white;
+}
+.btn-danger:hover {
+    background: #f093fb;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>8. Shadow Button</h2>
+            <button class="demo-btn btn-shadow">Hover Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-8')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-8">&lt;button class="demo-btn btn-shadow"&gt;Hover Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-8')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-8">.btn-shadow {
+    background: white;
+    border: 2px solid #667eea;
+    color: #667eea;
+}
+.btn-shadow:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,.2);
+    transform: translateY(-4px);
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>9. Slide Shine</h2>
+            <button class="demo-btn btn-slide">Hover Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-9')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-9">&lt;button class="demo-btn btn-slide"&gt;Hover Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-9')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-9">.btn-slide {
+    background: #764ba2;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    z-index: 1; /* Added z-index to ensure text is above pseudo-element */
+}
+.btn-slide::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,.3);
+    transition: .4s;
+    z-index: -1;
+}
+.btn-slide:hover::after {
+    left: 100%;
+}</pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>10. Scale Button</h2>
+            <button class="demo-btn btn-scale">Hover Me</button>
+            
+            <div class="code-section">
+                <div class="code-header">
+                    <h3>HTML</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'html-10')">Copy</button>
+                </div>
+                <pre class="code-block" id="html-10">&lt;button class="demo-btn btn-scale"&gt;Hover Me&lt;/button&gt;</pre>
+                
+                <div class="code-header">
+                    <h3>CSS</h3>
+                    <button class="copy-btn" onclick="copyCode(this, 'css-10')">Copy</button>
+                </div>
+                <pre class="code-block" id="css-10">.btn-scale {
+    background: #4facfe;
+    color: white;
+}
+.btn-scale:hover {
+    transform: scale(1.15);
+}</pre>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function copyCode(buttonElement, codeId) {
+        const codeBlock = document.getElementById(codeId);
+        
+        // Use the codeBlock's text content for copying
+        const codeToCopy = codeBlock.textContent;
+
+        // Try to use the modern Clipboard API
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(codeToCopy).then(() => {
+                buttonElement.textContent = 'Copied!';
+                setTimeout(() => {
+                    buttonElement.textContent = 'Copy';
+                }, 1500);
+            }).catch(err => {
+                fallbackCopy(codeToCopy, buttonElement);
+            });
+        } else {
+            // Fallback for older browsers
+            fallbackCopy(codeToCopy, buttonElement);
+        }
+    }
+
+    function fallbackCopy(text, buttonElement) {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed'; // Avoid scrolling to bottom
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            buttonElement.textContent = 'Copied!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        } catch (err) {
+            console.error('Fallback: Oops, unable to copy', err);
+            buttonElement.textContent = 'Error!';
+            setTimeout(() => {
+                buttonElement.textContent = 'Copy';
+            }, 1500);
+        }
+        
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>
